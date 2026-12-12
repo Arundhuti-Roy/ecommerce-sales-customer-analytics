@@ -160,7 +160,8 @@ ecommerce-sales-customer-analytics/
 ├── Screenshots/
 │   ├── Dashboard_Overview.png
 │   ├── Revenue_Analysis.png
-│   └── Customer_Analysis.png
+│   ├── Customer_Analysis.png
+│   └── Key_Insights_and_Recommendations.png
 │
 └── README.md
 ```
