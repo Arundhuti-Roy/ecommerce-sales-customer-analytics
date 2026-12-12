@@ -1,0 +1,36 @@
+# Business Problem Statement
+
+## Project Title
+E-commerce Sales & Customer Analytics
+
+## Business Background
+An online retail business sells products to customers across multiple countries. The business generates transaction data containing information about invoices, products, quantities purchased, prices, customers, transaction dates, and countries.
+
+Although this data records day-to-day transactions, the business needs meaningful analysis to understand its sales performance, product demand, customer purchasing behavior, and growth opportunities.
+
+## Problem Statement
+The business lacks a consolidated understanding of its sales trends, best-performing products, customer purchasing patterns, and geographic revenue distribution. Without analyzing historical transaction data, it may be difficult to identify high-performing products, understand customer retention, recognize sales trends, and make informed business decisions.
+
+## Project Objectives
+1. Analyze overall sales performance and revenue trends over time.
+2. Identify top-performing products based on sales and quantity.
+3. Understand customer purchasing behavior and repeat purchases.
+4. Evaluate sales performance across different countries.
+5. Develop key performance indicators to monitor business performance.
+6. Generate actionable insights and recommendations to support business decisions.
+
+## Key Business Questions
+- How are sales and revenue changing over time?
+- Which products contribute the most to overall revenue?
+- Which products have the highest sales volume?
+- How many customers make repeat purchases versus one-time purchases?
+- Which customers contribute the most revenue?
+- Which countries generate the highest sales?
+- What actionable strategies could improve sales and customer retention?
+
+## Tools
+- SQL — Data cleaning, transformation, analysis, and KPI calculation.
+- Power BI — Data visualization, interactive dashboard development, and business reporting.
+
+## Expected Outcome
+A data-driven analysis of e-commerce transactions that identifies sales trends, product performance, customer purchasing patterns, and geographic opportunities, followed by actionable recommendations to support business growth and customer retention.

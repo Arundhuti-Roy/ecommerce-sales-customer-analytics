@@ -1,0 +1,186 @@
+BUSINESS INSIGHTS AND RECOMMENDATIONS
+
+==================================================
+1. MONTHLY REVENUE PERFORMANCE
+==================================================
+
+Key Findings:
+
+1. Revenue fluctuated throughout the initial months of 2011, with February recording the lowest monthly revenue of approximately ₹61.4 million.
+
+2. Revenue showed a significant upward trend from September 2011 onwards.
+
+3. November 2011 recorded the highest monthly revenue of approximately ₹175.5 million.
+
+4. December 2011 recorded approximately ₹74.2 million in revenue. However, this figure represents an incomplete month and should not be directly compared with full-month revenue figures.
+
+Business Implications:
+
+- The substantial revenue growth during September–November indicates a strong sales period.
+- The business should investigate the factors contributing to this growth and identify opportunities to sustain it.
+- Monthly revenue comparisons should account for incomplete reporting periods.
+
+
+==================================================
+2. COUNTRY-WISE REVENUE PERFORMANCE
+==================================================
+
+Key Findings:
+
+1. The United Kingdom is the leading revenue-generating market, contributing approximately ₹1,054.1 million.
+
+2. The Netherlands ranks second with approximately ₹34.3 million in revenue, followed by EIRE with ₹33.3 million.
+
+3. There is a substantial revenue gap between the United Kingdom and all other countries in the top 10.
+
+4. European countries dominate the top 10 revenue-generating markets, although Australia and Japan also feature in the list.
+
+Business Implications:
+
+- The United Kingdom represents the primary revenue-generating market and should remain a key focus.
+- The business can explore growth opportunities in other European markets.
+- International markets such as Australia and Japan offer opportunities for further expansion.
+
+
+
+==================================================
+3. MONTHLY ORDER VOLUME ANALYSIS
+==================================================
+
+Key Findings:
+
+1. November 2011 recorded the highest monthly order volume at approximately 2.8K orders.
+
+2. Order volume showed an increasing trend from August through November 2011.
+
+3. During the earlier months, order volumes fluctuated, indicating variations in monthly purchasing activity.
+
+4. December 2011 recorded approximately 0.8K orders. However, this represents an incomplete reporting period.
+
+5. November 2011 recorded both the highest revenue and the highest order volume, indicating a relationship between increased order activity and revenue growth.
+
+Business Implications:
+
+- The business should investigate the factors driving increased order activity during September–November.
+- Understanding periods of higher purchasing activity can help improve inventory and sales planning.
+- Revenue and order volume should be analysed together to understand overall sales performance.
+
+
+==================================================
+4. ORDER VALUE DISTRIBUTION
+==================================================
+
+Key Findings:
+
+1. Medium-value orders account for the largest share of the distribution at 62.65%.
+
+2. Low-value orders represent 23.82% of the distribution.
+
+3. High-value orders account for the remaining 13.53%.
+
+4. The distribution indicates that medium-value orders form the dominant category.
+
+Business Implications:
+
+- The business can explore upselling strategies to encourage customers to make higher-value purchases.
+- Promotional offers and product bundling could be used to increase average order value.
+- Further analysis of customer purchasing patterns can help identify opportunities to grow the high-value order segment.
+
+
+==================================================
+5. TOP 10 PRODUCTS BY REVENUE
+==================================================
+
+Key Findings:
+
+1. REGENCY CAKESTAND 3 TIER is the highest revenue-generating product among the top 10, contributing approximately ₹21,036.4 thousand.
+
+2. PAPER CRAFT, LITTLE BIRDIE ranks second with approximately ₹20,349.4 thousand in revenue.
+
+3. There is a noticeable revenue gap between the second and third-ranked products.
+
+4. The top-performing products represent different categories, including home décor, kitchenware, decorative lighting and gift-related items.
+
+Business Implications:
+
+- The business should monitor the performance and stock availability of its highest revenue-generating products.
+- Successful products can be prioritized in promotional campaigns.
+- Product-level revenue analysis can help identify opportunities for inventory optimization and product assortment planning.
+
+
+
+==================================================
+6. BUSINESS RECOMMENDATIONS
+==================================================
+
+Based on the sales and customer analysis, the following
+business recommendations are proposed:
+
+1. STRENGTHEN CUSTOMER RETENTION
+
+   With a repeat customer rate of 65.27%, the business
+   should focus on retaining existing customers through
+   loyalty programmes, personalized offers and targeted
+   marketing campaigns.
+
+2. EXPLORE INTERNATIONAL MARKET OPPORTUNITIES
+
+   While the United Kingdom dominates revenue generation,
+   the business should explore growth opportunities in
+   other markets, particularly European countries with
+   established sales performance.
+
+3. INVESTIGATE SEASONAL SALES PATTERNS
+
+   The significant revenue and order volume increase
+   observed between September and November should be
+   investigated to identify seasonal demand patterns
+   and opportunities for future sales campaigns.
+
+4. OPTIMIZE PRODUCT INVENTORY
+
+   High revenue-generating products should receive
+   appropriate inventory planning and stock monitoring
+   to minimize stockouts and maintain sales performance.
+
+5. IMPLEMENT UPSELLING STRATEGIES
+
+   Since medium-value orders account for the largest
+   share of the order value distribution, product bundles,
+   complementary product suggestions and targeted offers
+   could encourage higher-value purchases.
+
+6. MONITOR SALES PERFORMANCE REGULARLY
+
+   Monthly revenue, order volume, average order value
+   and customer retention should be monitored regularly
+   to evaluate business performance and identify areas
+   requiring improvement.
+
+
+
+==================================================
+7. PROJECT CONCLUSION
+==================================================
+
+This project involved an end-to-end analysis of
+e-commerce sales and customer data using MySQL and
+Power BI.
+
+SQL was used for data cleaning, preparation and
+analytical querying, while Power BI was used to
+develop an interactive dashboard for monitoring
+key business performance indicators.
+
+The analysis provided insights into revenue trends,
+country-wise sales performance, monthly order volume,
+order value distribution and top-performing products.
+
+The findings highlight the importance of customer
+retention, market diversification, seasonal sales
+analysis and product performance monitoring.
+
+Overall, the project demonstrates how data analytics
+can transform raw transactional data into meaningful
+business insights that support informed
+decision-making.

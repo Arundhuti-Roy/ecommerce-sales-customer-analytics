@@ -1,0 +1,398 @@
+# SQL Analysis Findings
+
+## 1. Monthly Sales Performance
+
+Monthly revenue, order volume and units sold were calculated using the merchandise_sales table.
+
+### Key Findings
+
+- November 2011 recorded the highest revenue (£1,453,265.98), highest order count (2,751) and highest units sold (746,975).
+- February 2011 recorded the lowest monthly revenue (£508,081.54).
+- Sales performance increased considerably between September and November 2011.
+- December 2011 contains incomplete data because the dataset ends on 9 December 2011.
+
+### Business Interpretation
+
+The results indicate a substantial increase in sales activity during the final months of the observed period, particularly in November 2011.
+
+Further analysis is required to understand which products and customer segments contributed most to this increase.
+
+
+
+
+
+## 2. Top 10 Best-Selling Products
+
+Products were ranked according to total units sold. Revenue was also calculated for each product.
+
+### Key Findings
+
+- PAPER CRAFT, LITTLE BIRDIE ranked first with 80,995 units sold and £168,469.60 revenue.
+- MEDIUM CERAMIC TOP STORAGE JAR ranked second with 78,033 units sold.
+- WORLD WAR 2 GLIDERS ASSTD DESIGNS sold 54,951 units but generated comparatively low revenue of £13,814.01.
+- WHITE HANGING HEART T-LIGHT HOLDER generated £106,236.72 revenue despite having a lower sales volume than several other products.
+
+### Business Interpretation
+
+Products with the highest sales volume do not necessarily generate the highest revenue. Product performance should therefore be evaluated using both sales quantity and revenue.
+
+
+
+
+## 3. Top 10 Products by Revenue
+
+Products were ranked according to total revenue generated.
+
+### Key Findings
+
+- REGENCY CAKESTAND 3 TIER ranked first, generating £174,156.54 from 13,851 units.
+- PAPER CRAFT, LITTLE BIRDIE ranked second with £168,469.60 revenue and 80,995 units sold.
+- WHITE HANGING HEART T-LIGHT HOLDER generated £106,236.72.
+- MEDIUM CERAMIC TOP STORAGE JAR sold 78,033 units but ranked sixth in revenue.
+- PARTY BUNTING generated £99,445.23 from 18,283 units.
+
+### Business Interpretation
+
+The products generating the highest revenue are not necessarily those selling the most units. Revenue-based ranking provides a different perspective on product contribution and helps identify products with stronger revenue generation.
+
+
+
+
+## 4. Top 10 Customers by Revenue
+
+Customers were ranked according to their total spending.
+
+### Key Findings
+
+- Customer 14646 ranked first, spending £279,138.02 across 72 orders.
+- Customer 18102 ranked second with £259,657.30 across 60 orders.
+- Customer 14911 placed the highest number of orders (199) among the top 10 customers.
+- Customer 16446 generated £168,472.50 through only two orders.
+- Customer 12346 generated £77,183.60 through one order.
+
+### Business Interpretation
+
+Customer spending and purchase frequency vary considerably. Some customers contribute revenue through frequent purchases, while others generate substantial spending through a small number of large orders.
+
+This highlights the importance of analysing both customer value and purchase frequency.
+
+
+
+
+## 5. Customer Performance KPIs
+
+| KPI | Result |
+|---|---:|
+| Average Order Value | ₹62,631 |
+| Average Revenue per Customer | ₹2,43,696 |
+| Repeat Customer Rate | 65.27% |
+
+Currency conversion uses an approximate reference rate of £1 = ₹120.79 as of 5 December 2026.
+
+### Business Interpretation
+- The average invoice generated approximately ₹62,631.
+- Each identifiable customer generated approximately ₹2,43,696 in revenue.
+- 65.27% of identifiable customers placed more than one order during the observed period.
+
+### Methodological Note
+Customer-level calculations exclude transactions with missing CustomerIDs. The repeat customer rate represents repeat purchasing within the available dataset period and should not be interpreted as a long-term retention measure.
+
+
+
+
+## 6. Country-wise Sales Analysis
+
+Sales performance was analysed across 38 countries using order count, identifiable customer count, units sold and revenue.
+
+### Key Findings
+
+- United Kingdom ranked first in revenue, generating approximately ₹105.41 crore.
+- Netherlands and EIRE ranked second and third in revenue.
+- Germany and France showed comparatively strong order volumes and customer counts.
+- Australia generated substantial revenue despite having only nine identifiable customers.
+- Hong Kong recorded seven orders but no identifiable customers.
+
+### Business Interpretation
+
+The United Kingdom is the dominant market in the dataset. Other European countries also contribute significantly to revenue.
+
+International markets demonstrate varying purchasing patterns. Further investigation could help identify opportunities for market expansion.
+
+### Methodological Note
+Revenue was converted from GBP to INR using the project's reference exchange rate of £1 = ₹120.79. Customer counts exclude missing CustomerIDs.
+
+
+
+
+
+## 7. United Kingdom Revenue Contribution
+
+The United Kingdom's contribution to total merchandise revenue was calculated.
+
+| Metric | Result |
+|---|---:|
+| UK revenue | £8,726,667.53 |
+| Total revenue | £10,255,019.18 |
+| UK revenue contribution | 85.10% |
+| Revenue contribution from other countries | 14.90% |
+
+### Business Interpretation
+
+- The United Kingdom contributes 85.10% of total merchandise revenue.
+- The remaining 14.90% comes from international markets.
+- The business has a high dependence on the UK market.
+- Expanding international sales could help diversify revenue sources.
+
+This analysis highlights the importance of geographic revenue concentration when evaluating business performance.
+
+
+
+
+## 8. Monthly Average Order Value Analysis
+
+Monthly Average Order Value (AOV) was calculated by dividing monthly merchandise revenue by the number of distinct invoices.
+
+### Key Findings
+
+- December 2011 recorded the highest AOV at approximately ₹90,992.06. However, the month contains incomplete data.
+- April 2011 recorded the lowest AOV at approximately ₹50,417.09.
+- November 2011 had the highest order volume, with 2,751 orders.
+- January 2011 recorded a relatively high AOV despite having only 1,081 orders.
+
+### Business Interpretation
+
+Monthly revenue is influenced by both order volume and average order value. Analysing these metrics together provides a better understanding of sales performance.
+
+Note: INR values use the project's reference conversion rate of £1 = ₹120.79.
+
+
+
+
+## 9. Repeat vs One-Time Customer Analysis
+
+Customers were classified according to the number of distinct invoices associated with their CustomerID.
+
+| Customer Type | Customer Count | Percentage |
+|---|---:|---:|
+| One-time Customers | 1,505 | 34.73% |
+| Repeat Customers | 2,829 | 65.27% |
+| Total | 4,334 | 100% |
+
+### Key Findings
+
+- 65.27% of identifiable customers made repeat purchases.
+- 34.73% of identifiable customers placed only one order.
+
+### Business Interpretation
+
+The majority of identifiable customers made repeat purchases during the observed period. However, one-time customers represent a potential opportunity for re-engagement campaigns.
+
+Note: Repeat purchasing is measured within the available dataset period and does not establish long-term customer loyalty.
+
+
+
+
+
+## 10. Country-wise Revenue per Customer Analysis
+
+Average revenue per customer was calculated for each country using total merchandise revenue divided by the number of identifiable customers.
+
+### Key Findings
+
+- EIRE recorded the highest revenue per customer, approximately ₹1,05,44,888.67, with only three identifiable customers.
+- Netherlands and Australia also recorded relatively high revenue per customer with nine customers each.
+- Germany generated approximately ₹2,63,914.78 per customer across 94 customers.
+- France generated approximately ₹2,55,447.16 per customer across 87 customers.
+- The United Kingdom had the largest customer base, with 3,916 customers, and generated approximately ₹2,23,453.18 per customer.
+
+### Business Interpretation
+
+High revenue per customer does not necessarily indicate a strong overall market. Countries with very small customer bases can show unusually high averages.
+
+Germany and France are particularly interesting because they combine relatively high revenue per customer with larger identifiable customer bases.
+
+Further market comparisons should consider both customer count and revenue per customer.
+
+
+
+
+
+## 11. High-Value Market Analysis
+
+Countries with at least 10 identifiable customers were compared based on average revenue per customer.
+
+### Key Findings
+
+- Norway ranked first, with approximately ₹3,92,019.60 revenue per customer.
+- Switzerland ranked second, with approximately ₹3,01,641.10 per customer.
+- Germany and France also showed strong revenue per customer alongside larger customer bases.
+- The United Kingdom continued to be an important market because of its large customer base and high overall revenue.
+
+### Business Interpretation
+
+Norway and Switzerland appear promising based on average customer spending. Germany and France are also attractive markets because they combine relatively high customer spending with larger customer bases.
+
+### Methodological Note
+
+Only countries with at least 10 identifiable customers were included to reduce the influence of very small customer groups. This threshold does not eliminate all possible sampling limitations.
+
+
+
+
+
+## 12. Monthly Customer Trends
+
+Monthly identifiable customer counts, order volumes and merchandise revenue were analysed.
+
+### Key Findings
+
+- November 2011 recorded the highest monthly customer activity, with 1,660 identifiable customers and 2,642 orders.
+- Customer activity increased considerably between August and November.
+- January and February recorded comparatively lower customer activity.
+- December 2011 recorded 614 identifiable customers and 776 orders, but the dataset only covers transactions through December 9.
+
+### Business Interpretation
+
+The business experienced stronger customer purchasing activity towards the later months of 2011, particularly in November.
+
+The December figures should not be directly compared with complete months because the available dataset ends on December 9.
+
+### Methodological Note
+
+Monthly customer counts represent distinct identifiable customers who made purchases during each month. A customer purchasing in multiple months is counted once in each respective month.
+
+
+
+
+
+
+## 13. Product Revenue Contribution Analysis
+
+The top 10 products were identified based on their contribution to total merchandise revenue.
+
+### Key Findings
+
+- REGENCY CAKESTAND 3 TIER ranked first, contributing 1.70% of total revenue.
+- PAPER CRAFT, LITTLE BIRDIE ranked second, contributing 1.64%.
+- The top two products together contributed 3.34% of total merchandise revenue.
+- No individual product accounted for a very large proportion of total revenue.
+
+### Business Interpretation
+
+Revenue is distributed across multiple products rather than being heavily dependent on a single product. The highest-revenue products can be prioritised for inventory planning and promotional activities.
+
+Note: Products were grouped using both StockCode and Description because some StockCodes have inconsistent descriptions in the original dataset.
+
+
+
+
+## 14. Order Value Distribution Analysis
+
+Orders were classified into three categories using their GBP order values:
+
+- Low Value: Below £100
+- Medium Value: £100 to below £500
+- High Value: £500 and above
+
+### Results
+
+| Order Category | Orders | Order Percentage | Revenue (INR) |
+|---|---:|---:|---:|
+| Low Value | 2,676 | 13.53% | ₹1,42,36,869.87 |
+| Medium Value | 12,390 | 62.65% | ₹40,22,50,247.45 |
+| High Value | 4,712 | 23.82% | ₹82,22,16,649.44 |
+| Total | 19,778 | 100% | ₹1,23,87,03,766.75 |
+
+### Key Findings
+
+- Medium-value orders represented the largest share of orders at 62.65%.
+- High-value orders generated approximately 66.37% of total merchandise revenue.
+- Low-value orders contributed approximately 1.15% of total revenue.
+
+### Business Interpretation
+
+Although medium-value orders were the most frequent, high-value orders generated the largest share of revenue. This indicates the importance of larger transactions to overall business performance.
+
+### Validation
+
+The total order count and revenue across all three categories were reconciled against the overall merchandise-sales totals.
+
+
+
+
+## 15. Overall Business KPI Summary
+
+The final business KPI summary consolidates the main sales and customer performance metrics.
+
+| KPI | Result |
+|---|---:|
+| Total Orders | 19,778 |
+| Identifiable Customers | 4,334 |
+| Total Units Sold | 5,561,561 |
+| Total Merchandise Revenue | ₹123.87 crore |
+| Average Order Value | ₹62,630.39 |
+| Average Revenue per Customer | ₹2,43,695.74 |
+| Repeat Customer Rate | 65.27% |
+
+### Methodological Notes
+
+- Total business revenue includes all eligible merchandise transactions.
+- Customer-level revenue calculations exclude transactions with missing CustomerIDs.
+- Average Order Value is calculated using total merchandise revenue divided by distinct invoices.
+- Repeat Customer Rate measures identifiable customers who placed more than one order during the observed period.
+- Financial values are converted from GBP to INR using the project's reference exchange rate of £1 = ₹120.79.
+
+
+
+
+## 16. Final Database Verification
+
+The row counts of all project tables were checked before finalising the SQL analysis.
+
+| Table | Total Records |
+|---|---:|
+| online_retail_import | 541,909 |
+| online_retail | 173,524 |
+| online_retail_clean | 536,641 |
+| online_retail_clean_backup | 541,909 |
+| merchandise_sales | 522,711 |
+
+### Verification Findings
+
+- The raw import table retained all 541,909 original records.
+- The cleaned table contained 536,641 records after removing 5,268 excess duplicate rows.
+- The merchandise_sales table contained 522,711 eligible merchandise transaction records.
+- The backup table retained the original 541,909-row count.
+- An earlier incomplete import table was identified and excluded from further analysis.
+
+The raw import and backup tables were preserved.
+
+
+
+
+## 17. Final Merchandise Sales Data Validation
+
+The final merchandise_sales table was checked for basic data quality issues.
+
+### Validation Results
+
+| Validation Check | Result |
+|---|---:|
+| Total Records | 522,711 |
+| Non-positive Quantity Records | 0 |
+| Non-positive Unit Price Records | 0 |
+| Missing Invoice Dates | 0 |
+| Missing StockCodes | 0 |
+
+### Conclusion
+
+All validation checks passed. The final merchandise_sales table contains positive quantities, positive unit prices, valid invoice dates and non-missing StockCodes.
+
+The table is suitable for the planned merchandise sales analysis and Power BI visualisation.
+
+
+
+
+
+
+

@@ -1,0 +1,40 @@
+# Dataset Information
+
+## Project Name
+E-commerce Sales & Customer Analytics
+
+## Dataset Name
+Online Retail
+
+## Source
+UCI Machine Learning Repository
+
+## Dataset Link
+https://archive.ics.uci.edu/dataset/352/online+retail
+
+## Business Domain
+E-commerce / Retail Analytics
+
+## Dataset Description
+This dataset contains transactional data from a UK-based online retail business that primarily sells unique all-occasion gifts. The business serves customers across multiple countries, with a significant proportion of its customers being wholesalers.
+
+## Dataset Size
+- Total records: 541,909
+- Total columns: 8
+- Time period: 1 December 2010 – 9 December 2011
+
+## Column Information
+- InvoiceNo: Invoice number identifying a transaction. Invoice numbers beginning with 'C' indicate cancellations.
+- StockCode: Product code identifying a product.
+- Description: Product name or description.
+- Quantity: Number of units purchased in a transaction.
+- InvoiceDate: Date and time of the transaction.
+- UnitPrice: Price per unit of the product.
+- CustomerID: Unique identifier assigned to a customer.
+- Country: Country where the customer is located.
+
+## Dataset Type
+Transactional data at the invoice-product level.
+
+## Intended Use
+To analyze sales performance, product trends, customer purchasing behavior, order patterns, and geographic sales distribution using SQL and Power BI.

@@ -1,0 +1,790 @@
+# Data Quality Assessment
+
+## 1. Missing Value Analysis
+
+**Objective:** Identify missing values across all columns in the raw dataset before proceeding with data cleaning and analysis.
+
+A SQL query was executed to count the total records and identify NULL values in each column of the `online_retail_import` table.
+
+### Findings
+
+| Metric | Count |
+|---|---:|
+| Total records | 541,909 |
+| Missing InvoiceNo | 0 |
+| Missing StockCode | 0 |
+| Missing Description | 0 |
+| Missing Quantity | 0 |
+| Missing InvoiceDate | 0 |
+| Missing UnitPrice | 0 |
+| Missing CustomerID | 135,080 |
+| Missing Country | 0 |
+
+### Missing CustomerID Analysis
+
+- Missing CustomerID records: **135,080**
+- Percentage of records with missing CustomerID: **24.93%**
+- Records with available CustomerID: **75.07%**
+
+### Business Impact
+
+The absence of CustomerID limits the ability to identify individual customers and perform customer-level analyses, such as repeat purchase behaviour, customer segmentation, and spending patterns.
+
+However, these records still contain potentially useful transaction information. Therefore, records with missing CustomerID will not be automatically removed and may still be retained for sales, product, time-based, and country-level analysis where applicable.
+
+### Decision
+
+Missing CustomerID values will be retained in the dataset. Customer-level analyses will use only records with valid customer identifiers where required.
+
+
+
+
+## 2. Empty String and Whitespace Analysis
+
+**Objective:** Identify blank or whitespace-only values in text columns that may not have been detected by the NULL value analysis.
+
+A SQL query using `TRIM()` was performed to detect empty values and values containing only spaces across the relevant text columns.
+
+### Findings
+
+| Column | Empty/Whitespace Values |
+|---|---:|
+| InvoiceNo | 0 |
+| StockCode | 0 |
+| Description | 1,454 |
+| InvoiceDate | 0 |
+| CustomerID | 0 |
+| Country | 0 |
+
+### Observation
+
+A total of **1,454 records contain an empty or whitespace-only Description**. No empty or whitespace-only values were detected in the other tested text columns.
+
+### Business Impact
+
+Missing product descriptions may affect product-level reporting and the readability of product information. However, these records still contain StockCode values and may remain useful for transaction and product-code-based analysis.
+
+### Decision
+
+Records with missing Description values will not be automatically removed. Their StockCode values may still allow them to be included in relevant sales and product analyses.
+
+
+## 3. Exact Duplicate Record Analysis
+
+**Objective:** Identify exact duplicate records and quantify the number of redundant rows in the raw dataset.
+
+Records were grouped using all eight columns to identify identical combinations. Groups occurring more than once were classified as exact duplicate groups for investigation.
+
+### Findings
+
+| Metric | Count |
+|---|---:|
+| Exact duplicate groups | 4,879 |
+| Excess duplicate rows | 5,268 |
+| Excess duplicate rows as a percentage of total records | Approximately 0.97% |
+
+### Interpretation
+
+The dataset contains 4,879 groups of identical records, accounting for 5,268 excess rows beyond one record per group.
+
+The number of excess rows is greater than the number of duplicate groups, indicating that some identical record combinations occur more than twice.
+
+### Business Impact
+
+Duplicate records may inflate transaction quantities, revenue calculations, and sales-related metrics if counted repeatedly.
+
+### Decision
+
+Exact duplicate records will be investigated further before removal. The raw imported dataset will remain unchanged, and duplicate removal will be performed only during the cleaning stage after validation.
+
+
+
+## 4. Cancelled Transaction Analysis
+
+**Objective:** Identify cancellation-related records using the invoice number prefix and quantify the number of affected records and invoices.
+
+Invoice numbers beginning with the letter `C` were identified as cancellation-related records.
+
+### Findings
+
+| Metric | Count |
+|---|---:|
+| Total records | 541,909 |
+| Cancellation-related rows | 9,288 |
+| Unique cancellation invoices | 3,836 |
+| Cancellation-related rows as a percentage of total records | Approximately 1.71% |
+
+### Interpretation
+
+The dataset contains 9,288 cancellation-related transaction rows belonging to 3,836 unique invoices. The difference between the row count and invoice count indicates that a cancellation invoice may contain multiple product line-items.
+
+### Business Impact
+
+Cancellation-related records may affect revenue, order counts, and quantity-based metrics if included without appropriate consideration.
+
+### Decision
+
+Cancellation-related records will be identified and handled appropriately during the cleaning and analysis stages. The raw dataset will remain unchanged, and these records will not be automatically deleted before the analytical requirements are determined.
+
+
+
+## 5. Quantity Analysis
+
+**Objective:** Examine quantity values to identify positive, zero, and negative quantities and understand the overall range of values.
+
+### Findings
+
+| Metric | Value |
+|---|---:|
+| Total records | 541,909 |
+| Positive quantity records | 531,285 |
+| Zero quantity records | 0 |
+| Negative quantity records | 10,624 |
+| Minimum quantity | -80,995 |
+| Maximum quantity | 80,995 |
+
+### Interpretation
+
+The majority of records contain positive quantities, while 10,624 records contain negative quantities. No records with zero quantity were found.
+
+Negative quantities may represent returns or transaction adjustments and should not automatically be treated as invalid records. The minimum and maximum values indicate a wide quantity range and warrant further investigation.
+
+### Decision
+
+Negative quantities will be retained for now because they may represent legitimate retail activity, such as returns. Extreme quantity values will be investigated before final cleaning decisions are made.
+
+
+
+### Negative Quantity and Cancellation Comparison
+
+To understand the relationship between negative quantities and cancellation-related invoices, negative quantity records were compared against invoice numbers beginning with `C`.
+
+#### Findings
+
+| Metric | Count |
+|---|---:|
+| Total negative-quantity records | 10,624 |
+| Negative records with cancellation-style invoice numbers | 9,288 |
+| Negative records without cancellation-style invoice numbers | 1,336 |
+
+#### Interpretation
+
+All 9,288 cancellation-related rows identified earlier also appear among the negative-quantity records. The remaining 1,336 negative-quantity rows have invoice numbers that do not begin with `C`.
+
+This indicates that negative quantities are not exclusively associated with cancellation-style invoices. They may also represent other transaction types or stock-related adjustments.
+
+#### Business Impact
+
+Treating every negative quantity as a cancellation would incorrectly classify some records. Negative quantities therefore require classification based on invoice patterns and transaction context rather than quantity alone.
+
+#### Decision
+
+Negative quantities will not be automatically removed. Cancellation-related records and other negative-quantity records will be evaluated separately during the cleaning and analysis stages.
+
+
+
+## 6. UnitPrice Analysis
+
+**Objective:** Examine the UnitPrice column to identify zero, negative, and unusually high prices, and investigate whether extreme price values represent data errors or special transaction types.
+
+### 6.1 Price Distribution
+
+| Metric | Value |
+|---|---:|
+| Total records | 541,909 |
+| Positive price records | 539,388 |
+| Zero price records | 2,519 |
+| Negative price records | 2 |
+| Minimum UnitPrice | -11,062.06 |
+| Maximum UnitPrice | 38,970.00 |
+
+### 6.2 Zero-Priced Records
+
+A total of 2,519 records were found with a UnitPrice of zero.
+
+Inspection of sample records and grouped patterns revealed a mixture of recognizable merchandise, unusual entries, and special transaction descriptions. Examples included products such as French Blue Metal Door Signs and Kitchen Scales, as well as entries related to coding corrections and special transactions.
+
+**Finding:** Zero-priced records cannot be assumed to be invalid because they may represent legitimate merchandise or other special transaction types.
+
+### 6.3 Negative-Priced Records
+
+Only two records were identified with a negative UnitPrice. Both contained the description "Adjust bad debt", had StockCode B, and shared a UnitPrice of -11,062.06.
+
+These records appear to represent accounting-related adjustments rather than ordinary merchandise sales.
+
+### 6.4 Investigation of High Prices and Special Entries
+
+The highest price values were investigated to understand their context.
+
+| Entry | Records | Maximum UnitPrice |
+|---|---:|---:|
+| Manual (StockCode M) | 572 | 38,970.00 |
+| AMAZON FEE | 34 | 17,836.46 |
+| POST / POSTAGE | 1,252 | 8,142.75 |
+| DOT / DOTCOM POSTAGE | 709 | 4,505.17 |
+| Discount (StockCode D) | 49 | 1,867.86 |
+
+Other high-priced entries included CRUK Commission and Bank Charges. These findings indicate that the dataset contains special transaction types and financial entries in addition to ordinary merchandise records.
+
+### 6.5 Interpretation
+
+The UnitPrice column does not exclusively represent ordinary merchandise selling prices. It also contains special entries related to postage, fees, discounts, commissions, bank charges, manual transactions, and accounting adjustments.
+
+Extreme price values should therefore not be automatically classified as data errors based solely on their magnitude.
+
+### 6.6 Business Impact
+
+Including special transaction types indiscriminately in merchandise-sales calculations could distort revenue, product performance, and average selling price metrics.
+
+Zero-priced records may also require separate consideration depending on the analytical objective.
+
+### 6.7 Data Cleaning Decision
+
+- Zero-priced records will not be automatically deleted.
+- Negative-priced accounting adjustment records will be investigated and handled separately from ordinary merchandise sales.
+- Special transaction codes and descriptions will be identified during the cleaning and analytical stages.
+- High UnitPrice values will not be removed solely because they are unusually large.
+- The raw imported dataset will remain unchanged. Any exclusions or transformations will be applied to the cleaned dataset according to the analysis requirements.
+
+**Limitation:** Four import warnings were reported during the original data
+
+
+## 7. InvoiceDate Validation
+
+**Objective:** Validate the InvoiceDate column for consistency, convertibility, and chronological range before transforming it into a proper datetime datatype.
+
+### 7.1 Date Conversion Validation
+
+The InvoiceDate column was initially imported as VARCHAR. The STR_TO_DATE() function was used to convert the text values into datetime values using the format `%d-%m-%Y %H:%i`.
+
+| Metric | Result |
+|---|---|
+| Total records | 541,909 |
+| Earliest converted datetime | 2010-12-01 08:26:00 |
+| Latest converted datetime | 2011-12-09 12:50:00 |
+| Invalid date rows | 0 |
+
+All 541,909 records were successfully converted, with no invalid date values detected.
+
+### 7.2 Date String Consistency
+
+The length of the raw InvoiceDate strings was examined to identify formatting inconsistencies.
+
+| Date string length | Record count |
+|---|---:|
+| 16 characters | 541,909 |
+
+All records had a consistent date string length of 16 characters.
+
+### 7.3 Interpretation
+
+The InvoiceDate values follow a consistent text format and can be successfully interpreted using the expected day-month-year and time format.
+
+The raw MIN() and MAX() results were not used to determine the chronological range because InvoiceDate was stored as VARCHAR and text comparisons do not reliably represent chronological order. The converted datetime results were used instead.
+
+### 7.4 Business Impact
+
+Converting InvoiceDate to a proper datetime datatype will allow reliable chronological analysis, including monthly sales trends, daily order patterns, and time-based comparisons.
+
+### 7.5 Data Cleaning Decision
+
+InvoiceDate will be converted to a proper datetime datatype in the cleaned dataset. Since all values converted successfully and had a consistent string length, no date records currently require removal based on these checks.
+
+
+
+## 8. InvoiceNo Validation
+
+**Objective:** Examine invoice number patterns to identify regular invoices, cancellation-related invoices, and unusual invoice prefixes.
+
+### 8.1 Invoice Prefix Distribution
+
+Invoice numbers were categorized based on their first character.
+
+| Prefix | Record Count | Unique Invoice Count |
+|---|---:|---:|
+| 5 | 532,618 | 22,061 |
+| C | 9,288 | 3,836 |
+| A | 3 | 3 |
+
+The prefix distribution accounts for all 541,909 records.
+
+### 8.2 Unusual Invoice Prefix Investigation
+
+The three records beginning with prefix A were inspected individually.
+
+All three were associated with:
+- StockCode: B
+- Description: Adjust bad debt
+- UnitPrice: -11,062.06
+- CustomerID: NULL
+- Country: United Kingdom
+
+These entries appear to represent bad-debt accounting adjustments rather than ordinary retail invoices.
+
+### 8.3 Interpretation
+
+The dataset contains invoice numbers beginning with 5, C, and A. The majority follow the regular numeric pattern beginning with 5. C-prefixed invoice numbers are associated with cancellation records, while the three A-prefixed records were identified as bad-debt adjustments.
+
+### 8.4 Business Impact
+
+Separating cancellation-related invoices and special adjustment records from regular invoices is important to prevent misleading order counts and sales calculations.
+
+### 8.5 Data Cleaning Decision
+
+- Regular invoices will be distinguished from cancellation invoices during analysis.
+- A-prefixed bad-debt adjustment records will be flagged as special transactions.
+- Invoice numbers will not be removed or altered in the raw dataset.
+- Transaction filtering will be applied according to the analytical purpose during the cleaning and analysis stages.
+
+
+
+## 9. StockCode–Description Consistency
+
+**Objective:** Identify StockCodes associated with multiple distinct descriptions and investigate whether the variations represent inconsistent product naming, spelling differences, blank descriptions, or operational notes.
+
+### 9.1 Summary Results
+
+| Metric | Result |
+|---|---:|
+| StockCodes with multiple descriptions | 1,321 |
+| Transaction rows belonging to these StockCodes | 169,424 |
+| Percentage of total transaction rows affected | 31.27% |
+
+### 9.2 Sample Investigation
+
+Several StockCodes were individually examined. The investigation revealed recurring patterns:
+
+- A dominant product description associated with the StockCode.
+- Blank descriptions in a small number of records.
+- Spelling variations and shortened product descriptions.
+- Operational notes related to stock allocation, coding errors, adjustments, damaged items, and other transaction-related information.
+
+Some examples included StockCode 23084 (RABBIT NIGHT LIGHT), 20713 (JUMBO BAG OWLS), 21830 (ASSORTED CREEPY CRAWLIES), and 23343 (JUMBO BAG VINTAGE CHRISTMAS).
+
+### 9.3 Interpretation
+
+Multiple descriptions associated with a StockCode do not necessarily indicate that all affected records are incorrect. In several investigated cases, the majority of records shared a consistent product description, while a small number contained operational notes, blanks, or description variations.
+
+The summary count represents StockCodes with multiple descriptions and all transaction records associated with those StockCodes—not the number of incorrect descriptions.
+
+### 9.4 Business Impact
+
+Description inconsistencies may affect product-level reporting, grouping, and product performance comparisons. Unusual descriptions may also contain operational information that should not be discarded without consideration.
+
+### 9.5 Data Cleaning Decision
+
+- Raw descriptions will be retained in the original dataset.
+- Product descriptions will be reviewed and standardized carefully where appropriate.
+- Blank descriptions and operational notes will not automatically lead to deletion of transaction records.
+- Product-level analysis will rely on appropriate product identification and carefully considered cleaning rules.
+
+
+
+## 10. CustomerID Format Validation
+
+**Objective:** Verify the consistency of non-missing CustomerID values before performing customer-level analysis.
+
+### 10.1 CustomerID Length Analysis
+
+| Metric | Result |
+|---|---:|
+| Total dataset records | 541,909 |
+| Missing CustomerIDs | 135,080 |
+| Non-missing CustomerIDs | 406,829 |
+| Length of non-missing CustomerIDs | 5 characters |
+
+All non-missing CustomerID values were found to have a consistent length of five characters after trimming surrounding whitespace.
+
+### 10.2 Interpretation
+
+CustomerID values appear consistent in length across the available records. However, approximately 24.93% of the dataset has missing CustomerID values.
+
+### 10.3 Business Impact
+
+Missing CustomerIDs limit the ability to identify individual customers in those transaction records. These records can still be useful for overall sales, product, time-based, and country-level analysis, but cannot be reliably attributed to a specific customer.
+
+### 10.4 Data Cleaning Decision
+
+- CustomerID will be retained in the cleaned dataset.
+- Missing CustomerIDs will not be artificially filled with fabricated customer identifiers.
+- Records with missing CustomerIDs may still be included in overall sales analysis.
+- Customer-level metrics will be calculated using records with valid CustomerIDs, where appropriate.
+
+
+
+### Exact Duplicate Records — Reassessment After Date Conversion
+
+After creating the working table and converting `InvoiceDate` from VARCHAR to DATETIME, the exact duplicate check was repeated.
+
+- Duplicate groups: 4,879
+- Excess duplicate rows: 5,268
+
+The results matched the initial assessment of the raw dataset.
+
+**Decision:** Exact duplicate records will be removed from the cleaned working table after validation. The original raw import table will remain unchanged.
+
+
+
+### Duplicate Record Inspection
+
+The ten most frequent exact duplicate groups were inspected.
+
+Examples included:
+- Invoice 555524, StockCode 22698: 20 occurrences
+- Invoice 555524, StockCode 22697: 12 occurrences
+- Invoice 572864, StockCode 22775: 8 occurrences
+
+All displayed records had identical values across the eight dataset columns.
+
+**Decision:** Retain one occurrence of each exact duplicate record and remove only the excess copies from the cleaned working table.
+
+
+
+
+## Exact Duplicate Removal — Final Outcome
+
+After inspecting and validating exact duplicate records, the excess duplicate rows were removed from the cleaned working dataset.
+
+| Metric | Result |
+|---|---:|
+| Original records | 541,909 |
+| Duplicate groups | 4,879 |
+| Excess duplicate rows removed | 5,268 |
+| Final records | 536,641 |
+| Remaining exact duplicate groups | 0 |
+
+### Methodology
+- Added a unique auto-incrementing `row_id` to identify individual records.
+- Created a separate deduplicated table.
+- Grouped records using all eight original transaction columns.
+- Retained one record from each exact duplicate group using `MIN(row_id)`.
+- Verified that no exact duplicate groups remained.
+
+### Final Decision
+The verified deduplicated table replaced the main working table. The original imported dataset and pre-deduplication working table were preserved as backups.
+
+
+
+
+## Missing CustomerID — Post-Deduplication Assessment
+
+After removing exact duplicate records, the missing CustomerID check was repeated.
+
+| Metric | Result |
+|---|---:|
+| Total records | 536,641 |
+| Missing CustomerIDs | 135,037 |
+| Missing percentage | 25.16% |
+
+### Cleaning Decision
+Records with missing CustomerIDs will be retained in the cleaned dataset.
+
+These transactions can still be used for overall sales and revenue analysis. However, they will be excluded from customer-level calculations where a valid CustomerID is required.
+
+Missing CustomerIDs will not be replaced with fabricated identifiers.
+
+
+
+## Empty Description — Post-Deduplication Assessment
+
+After removing exact duplicate records, the Description column was checked again.
+
+| Metric | Result |
+|---|---:|
+| Total records | 536,641 |
+| NULL descriptions | 0 |
+| Empty/whitespace descriptions | 1,454 |
+
+### Cleaning Decision
+Records with empty descriptions will be retained for now. Their transaction details may still be useful for identifying special entries or analysing transaction activity.
+
+No descriptions will be fabricated or automatically replaced.
+
+
+
+
+## Quantity Analysis — Post-Deduplication Assessment
+
+| Metric | Result |
+|---|---:|
+| Total records | 536,641 |
+| Positive quantity rows | 526,054 |
+| Zero quantity rows | 0 |
+| Negative quantity rows | 10,587 |
+| Minimum quantity | -80,995 |
+| Maximum quantity | 80,995 |
+
+### Cleaning Decision
+Negative quantities will be retained because they may represent returns, cancellations, damaged goods, or stock adjustments.
+
+They will be classified separately during subsequent sales analysis rather than automatically deleted.
+
+
+
+
+## Negative Quantity vs Cancellation Invoice Analysis
+
+After duplicate removal, negative-quantity transactions were compared against invoice numbers beginning with the prefix C.
+
+| Category | Records |
+|---|---:|
+| Total negative quantity rows | 10,587 |
+| Cancellation-style invoice rows | 9,251 |
+| Non-cancellation negative quantity rows | 1,336 |
+
+### Observation
+Not all negative-quantity transactions belong to cancellation-style invoices. A total of 1,336 negative-quantity records have invoice numbers without the C prefix.
+
+### Cleaning Decision
+All negative-quantity records will be retained. Cancellation-style transactions will be identified separately using the invoice number prefix, while other negative-quantity transactions will be investigated and classified during analysis.
+
+
+
+
+## UnitPrice Analysis — Post-Deduplication Assessment
+
+| Metric | Result |
+|---|---:|
+| Total records | 536,641 |
+| Positive price rows | 534,125 |
+| Zero price rows | 2,514 |
+| Negative price rows | 2 |
+| Minimum UnitPrice | -11,062.06 |
+| Maximum UnitPrice | 38,970.00 |
+
+### Cleaning Decision
+Zero-priced, negative-priced and unusually high-priced records will be retained in the cleaned dataset.
+
+Previous investigations identified special entries such as bad-debt adjustments, postage, fees, discounts and manual transactions. These will be distinguished from merchandise transactions during subsequent analysis.
+
+No prices will be automatically replaced or deleted.
+
+
+
+
+## Cancellation Invoice Analysis — Post-Deduplication
+
+| Metric | Result |
+|---|---:|
+| Cancellation rows | 9,251 |
+| Unique cancellation invoices | 3,836 |
+
+### Cleaning Decision
+Cancellation-style transactions identified by the `C` prefix in InvoiceNo will be retained in the cleaned dataset and analysed separately from ordinary sales transactions.
+
+
+
+
+## Special StockCode Analysis — Post-Deduplication
+
+| StockCode | Transaction rows | Total quantity | Maximum UnitPrice |
+|---|---:|---:|---:|
+| POST | 1,256 | 6,353 | 8,142.75 |
+| DOT | 710 | 1,707 | 4,505.17 |
+| M | 567 | 2,925 | 38,970.00 |
+| D | 77 | -1,194 | 1,867.86 |
+| AMAZONFEE | 34 | -30 | 17,836.46 |
+| B | 3 | 3 | 11,062.06 |
+
+### Cleaning Decision
+Special transaction entries will be retained in the cleaned dataset. They will be classified separately from ordinary merchandise transactions during sales analysis.
+
+No records will be deleted solely because they because they contain these StockCodes.
+
+
+
+
+## Negative UnitPrice Inspection — Post-Deduplication
+
+Two records with negative UnitPrice values were identified.
+
+| InvoiceNo | StockCode | Description | Quantity | UnitPrice |
+|---|---|---|---:|---:|
+| A563186 | B | Adjust bad debt | 1 | -11,062.06 |
+| A563187 | B | Adjust bad debt | 1 | -11,062.06 |
+
+Both records have NULL CustomerIDs and belong to the United Kingdom.
+
+### Cleaning Decision
+Both records will be retained because they represent bad-debt adjustment entries rather than ordinary merchandise transactions. They will be excluded from merchandise-sales calculations where appropriate.
+
+
+
+
+## Zero UnitPrice Inspection — Post-Deduplication
+
+A sample of 15 records with UnitPrice = 0 was inspected.
+
+### Observations
+- Some records have blank descriptions.
+- Some contain operational notes such as "damaged", "add stock to allocate online orders", and "for online retail orders".
+- Some records have negative quantities.
+- Other records contain recognizable merchandise StockCodes.
+
+### Cleaning Decision
+Zero-priced records will be retained in the cleaned dataset. They will be investigated and classified appropriately when constructing the merchandise-sales analysis dataset. No prices or descriptions will be fabricated.
+
+
+
+## High UnitPrice Inspection — Post-Deduplication
+
+After excluding previously identified special StockCodes, three additional records with UnitPrice above 1,000 were identified.
+
+| InvoiceNo | StockCode | Description | Quantity | UnitPrice |
+|---|---|---|---:|---:|
+| C580726 | CRUK | CRUK Commission | -1 | 1,100.44 |
+| C541653 | BANK CHARGES | BANK CHARGES | -1 | 1,050.15 |
+| C576338 | CRUK | CRUK Commission | -1 | 1,038.75 |
+
+### Observation
+These records represent commission and bank-charge transactions rather than ordinary merchandise sales.
+
+### Cleaning Decision
+All three records will be retained in the cleaned dataset and classified separately from merchandise transactions during sales analysis.
+
+
+
+
+## InvoiceDate Validation — Post-Deduplication
+
+The InvoiceDate column was rechecked after date conversion and duplicate removal.
+
+| Metric | Result |
+|---|---|
+| Earliest invoice date | 2010-12-01 08:26:00 |
+| Latest invoice date | 2011-12-09 12:50:00 |
+| Total records | 536,641 |
+
+### Cleaning Decision
+The date range matches the original dataset validation. InvoiceDate is correctly stored as DATETIME, and all records remain within the expected chronological period.
+
+
+
+
+
+## CustomerID Format Validation — Post-Deduplication
+
+| Metric | Result |
+|---|---:|
+| Non-NULL CustomerIDs | 401,604 |
+| Five-character IDs | 401,604 |
+| Other-length IDs | 0 |
+
+### Observation
+All non-NULL CustomerIDs contain exactly five characters.
+
+### Cleaning Decision
+CustomerID values will be retained without modification. Missing CustomerIDs will remain NULL, and no artificial customer identifiers will be created.
+
+Note: This validation checks character length only, not numeric character validity.
+
+
+
+
+## Final NULL Value Assessment
+
+A final NULL value check was performed on the deduplicated working table.
+
+| Column | Missing values |
+|---|---:|
+| InvoiceNo | 0 |
+| StockCode | 0 |
+| Description | 0 |
+| Quantity | 0 |
+| InvoiceDate | 0 |
+| UnitPrice | 0 |
+| CustomerID | 135,037 |
+| Country | 0 |
+
+Total records: 536,641
+
+### Cleaning Decision
+Seven of the eight original dataset columns contain no NULL values. Missing CustomerIDs account for 135,037 records (25.16%) and will be retained because these transactions remain useful for overall sales analysis.
+
+No missing values will be artificially populated.
+
+
+
+
+## Final Cleaned Dataset Summary
+
+After completing the data-cleaning and validation process, the following summary was obtained.
+
+| Metric | Result |
+|---|---:|
+| Total records | 536,641 |
+| Unique invoices | 25,900 |
+| Unique StockCodes | 3,958 |
+| Unique customers | 4,372 |
+| Unique countries | 38 |
+| First transaction | 2010-12-01 08:26:00 |
+| Last transaction | 2011-12-09 12:50:00 |
+
+Note: Unique customer count is based on non-NULL CustomerIDs only.
+
+### Overall Cleaning Outcome
+- Exact duplicate records were removed.
+- InvoiceDate was converted to DATETIME.
+- Missing CustomerIDs were retained.
+- Negative and zero quantities/prices were retained for appropriate classification.
+- Special administrative and financial entries were retained.
+- The original raw dataset and pre-deduplication backup were preserved.
+
+The cleaned dataset is ready for the next stage of business analysis.
+
+
+
+
+## Merchandise Sales Dataset — Eligibility Assessment
+
+A set of business rules was applied to identify eligible merchandise-sales transactions.
+
+### Selection Criteria
+- Quantity greater than zero.
+- UnitPrice greater than zero.
+- InvoiceNo not beginning with C.
+- Exclusion of identified administrative and special StockCodes.
+
+### Initial Results
+
+| Metric | Result |
+|---|---:|
+| Eligible sales rows | 522,711 |
+| Unique sales invoices | 19,778 |
+| Unique customers | 4,334 |
+| Total units sold | 5,561,561 |
+| Total revenue | £10,255,019.18 |
+
+Revenue was calculated by multiplying Quantity by UnitPrice.
+
+### Decision
+These criteria will be used to create a separate merchandise-sales dataset for the main sales analysis. The complete cleaned dataset will remain preserved.
+
+
+
+
+## Merchandise Sales Table — Final Verification
+
+The separate merchandise-sales table was successfully created and verified.
+
+| Metric | Result |
+|---|---:|
+| Total rows | 522,711 |
+| Unique invoices | 19,778 |
+| Unique customers | 4,334 |
+| Total units sold | 5,561,561 |
+| Total revenue | £10,255,019.18 |
+
+All verification results matched the initial eligibility assessment.
+
+The original cleaned dataset remains preserved separately, while the merchandise-sales table will serve as the primary dataset for sales analysis.
+
+
+
+
+
+
+
+
+
+
